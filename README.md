@@ -5,7 +5,7 @@
 | 주소 | 내용 |
 | --- | --- |
 | https://ddabbook.github.io/ | 학교 프로젝트 **‘재황이와 아이들 - 산업혁명의 역사’** (그대로 유지) |
-| https://ddabbook.github.io/ondi/ | **온디 · 생활 디지털 연습** — 키오스크·온라인뱅킹·천지인 메시지 연습 앱 (저장소: [ddabbook/ondi](https://github.com/ddabbook/ondi)) |
+| https://ddabbook.github.io/ondi/ | **온디 · 생활 디지털 연습** — 키오스크·온라인뱅킹·천지인 메시지 연습 앱 (`ondi/` 폴더) |
 | https://ddabbook.github.io/dreamcamp2/ | 이전 주소입니다. 기존 QR 코드가 계속 작동하도록 `/ondi/`로 자동 이동합니다. |
 
-온디 소개와 사용 방법은 [ondi 저장소 README](https://github.com/ddabbook/ondi#readme)에 정리해 두었습니다.
+온디 소개와 사용 방법은 [`ondi/README.md`](ondi/README.md)에 정리해 두었습니다. 이전 저장소 `dreamcamp2`는 새 주소로 넘기는 안내 페이지만 남겨 두었습니다.
