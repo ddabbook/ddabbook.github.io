@@ -1765,6 +1765,8 @@ body[data-ondi-route="store"] .page{max-width:none;padding:0}
 .sk-art-chicken{background:linear-gradient(#f9e0b5 0 46%,#c98a3c 46% 72%,#f2d3a2 72%)}
 .sk-art-shrimp{background:linear-gradient(#fbe6c9 0 46%,#e2a05c 46% 72%,#f7dcb6 72%)}
 .sk-art-drink{background:linear-gradient(#e7eef7,#cdd9ea)}
+.sk-art-fries{background:linear-gradient(#f7e0a8,#e2bb62)}
+.sk-art-shake{background:linear-gradient(#fbeedd,#f2d7b6)}
 .sk-sheet{flex:none;display:grid;gap:10px;margin:0 12px 10px;padding:14px 16px;border:1px solid #dde4ee;border-radius:16px;background:#fff;box-shadow:0 -8px 22px #16233a22}
 .sk-sheet-title{margin:0;font-size:17px;font-weight:750}
 .sk-row{display:flex;gap:10px;flex-wrap:wrap}
@@ -3225,7 +3227,7 @@ var OndiApp=(()=>{
   modal('직원 도움 요청',`<section class="staff-call"><p class="staff-call-icon" aria-hidden="true">${staffIcon()}</p><h3>직원을 불렀어요.</h3><p>이 연습에서는 실제 매장 직원에게 연결되지 않아요. 연습 화면에서 필요한 도움을 이어서 찾아볼게요.</p>${working?`<dl class="details staff-call-details"><div><dt>연습 중인 내용</dt><dd>${esc(name(current.lesson.module_id))} · ${esc(current.lesson.title)}</dd></div><div><dt>이번 연습의 호출</dt><dd>${count}번째 호출 · 시연 기록(CSV)에 함께 남아요</dd></div></dl>`:'<p class="small muted">연습을 시작한 뒤에 부르면 그 연습의 시연 기록(CSV)에 호출 횟수가 남아요.</p>'}<div class="actions">${working?button('staff-listen','안내 다시 듣기','primary')+button('staff-target',current.helpTarget?'누를 곳 표시 끄기':'누를 곳 표시로 도움받기'):''}${button('close',working?'닫고 계속하기':'닫기',working?'':'primary')}</div></section>`,null,'staff-help');
  }
  /* v25: 실제 매장 모드 — 일반 키오스크 화면에 공용 도움 버튼만 얹은 모습을 발표·시연할 때 보여 줍니다. */
- const storeMenu=[{id:'bulgogi',name:'소고기버거 세트',price:8900,art:'burger'},{id:'chicken',name:'치킨버거 세트',price:8500,art:'chicken'},{id:'shrimp',name:'새우버거 세트',price:8200,art:'shrimp'},{id:'cola',name:'제로 콜라 L',price:2700,art:'drink'}];
+ const storeMenu=[{id:'bulgogi',name:'소고기버거 세트',price:8900,art:'burger'},{id:'chicken',name:'치킨버거 세트',price:8500,art:'chicken'},{id:'shrimp',name:'새우버거 세트',price:8200,art:'shrimp'},{id:'cola',name:'제로 콜라 L',price:2700,art:'drink'},{id:'fries',name:'감자튀김 L',price:3200,art:'fries'},{id:'shake',name:'바닐라 쉐이크',price:3800,art:'shake'}];
  const storeDepts=[['internal','내과'],['ortho','정형외과'],['pedia','소아청소년과']];
  let storeKind='burger',storeStage='menu',storeCart=0,storeMoney=0,storePick=null,storeDept='',storeOrder='',storeStaffOpen=false;
  function storeClock(){const d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');}
