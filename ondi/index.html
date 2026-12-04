@@ -1806,6 +1806,16 @@ body[data-ondi-route="store"] .page{max-width:none;padding:0}
  .utility-menu .utilities{position:absolute;right:0;top:calc(100% + 8px);width:max-content;max-width:min(760px,calc(100vw - 48px));display:flex;flex-wrap:wrap;gap:8px;margin-top:0;padding:12px;border:1px solid #dfe5ec;border-radius:14px;background:#fff;box-shadow:0 14px 34px #16233a24;z-index:30}
  .utility-menu .utilities>button{flex:0 1 auto;white-space:nowrap;min-height:50px;font-size:16px}
 }
+/* v25: 발표 화면(넓은 모니터)에서 키오스크가 작게 보이지 않도록 크게 보여 줍니다. */
+@media(min-width:1200px){
+ .sk{width:min(560px,100%);min-height:min(880px,calc(100dvh - 96px))}
+ .sk-screen{font-size:19px}
+ .sk-brand strong{font-size:24px}
+ .sk-step{font-size:21px}
+ .sk-item strong{font-size:17px}
+ .sk-price{font-size:18px}
+ .sk-art{height:96px}
+}
 /* v25: 모바일 세로 화면(360~480px)에서 핵심 선택지와 다음 단계가 한눈에 들어오도록 여백만 압축 */
 @media(max-width:480px){
  :root{--head:64px}
