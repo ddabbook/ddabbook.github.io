@@ -8,17 +8,7 @@
 <link rel="canonical" href="https://ddabbook.github.io/ondi/">
 <meta name="robots" content="noindex">
 <script>location.replace('https://ddabbook.github.io/ondi/');</script>
-<script>
-  /* 이 주소에 남아 있는 이전 서비스 워커를 정리해, 다음 방문부터 새 주소로 바로 이동하게 합니다. */
-  (function () {
-    if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.getRegistrations().then(function (list) {
-      list.forEach(function (registration) {
-        if (registration.scope.indexOf(location.origin + '/dreamcamp2/') === 0) registration.unregister();
-      });
-    }).catch(function () {});
-  })();
-</script>
+
 <style>
   :root{font-size:20px;color-scheme:light}
   *{box-sizing:border-box}
