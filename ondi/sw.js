@@ -1,7 +1,7 @@
 /* 온디 서비스 워커
    한 번 연 뒤에는 인터넷이 없어도 연습 화면을 열 수 있도록 앱 파일만 이 기기에 캐시합니다.
    연습 기록과 입력 내용은 캐시하지 않고 브라우저 저장소(localStorage)에만 남습니다. */
-const CACHE_NAME = 'ondi-app-v25-1';
+const CACHE_NAME = 'ondi-app-v25-2';
 const ROOT = new URL('./', self.location).href;
 const CORE_FILES = ['', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
   .map(path => new URL(path, ROOT).href);
