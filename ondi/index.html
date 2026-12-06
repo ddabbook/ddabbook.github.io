@@ -237,7 +237,6 @@ dialog::backdrop {background:#182230a6}
 .scenario-card {display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;min-width:0;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:400}
 .scenario-card:hover:enabled {background:var(--surface);border-color:var(--accent)}
 .scenario-art {position:relative;display:flex;align-items:center;justify-content:center;min-height:158px;width:100%;background:linear-gradient(150deg,#fdf0dc,#f6d5a8);color:#7a3f12;border-bottom:1px solid var(--line-soft);overflow:hidden}
-.scenario-art::after {content:'';position:absolute;inset:auto -12% -46% -12%;height:78%;border-radius:50% 50% 0 0/70% 70% 0 0;background:#ffffff59}
 .scenario-art svg {position:relative;z-index:1;width:80px;max-width:75%;height:80px;display:block;flex-shrink:0}
 .scenario-art[data-scene=food],.scenario-art[data-scene=fastfood],.scenario-art[data-scene=cafe] {background:linear-gradient(150deg,#fdeacb,#f6cf9b);color:#7a3f12}
 .scenario-art[data-scene=hospital],.scenario-art[data-scene=clinic] {background:linear-gradient(150deg,#d9f2e5,#b8e2cf);color:#14624a}
@@ -281,7 +280,6 @@ body.contrast .scenario-art[data-scene=cinema],body.contrast .scenario-art[data-
 body.contrast .scenario-art[data-scene=transport],body.contrast .scenario-art[data-scene=rail],body.contrast .scenario-art[data-scene=train],body.contrast .scenario-art[data-scene=bus] {color:#17498c}
 body.contrast .scenario-art[data-scene=public],body.contrast .scenario-art[data-scene=documents],body.contrast .scenario-art[data-scene=civic] {color:#1f5f3c}
 body.contrast .scenario-art[data-scene=parking] {color:#3a4460}
-body.contrast .scenario-art::after {display:none}
 body.contrast .success,body.contrast .completion-check,body.contrast .kiosk-feedback li {background:#fff;border-color:var(--success);color:var(--success)}
 @media(max-width:1100px) {
   .scenario-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
