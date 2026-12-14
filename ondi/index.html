@@ -1764,67 +1764,176 @@ body[data-ondi-route="store"] .staff-help-fab{display:none}
 .staff-call h3{font-size:1.08em}
 .staff-call-details{margin:0}
 
-/* v25: 실제 매장 모드 — 연습 안내 없이 일반 키오스크처럼 보이는 발표용 화면 */
-body[data-ondi-route="store"]{background:#e9edf3}
-body[data-ondi-route="store"] .app-header,body[data-ondi-route="store"] #storage-status,body[data-ondi-route="store"] .skip-link{display:none}
+/* v26: 실제 매장 모드 — 일반 키오스크(Before) ↔ 온디 쉬운 모드(After) 전환 및 직원 단말 알림 */
+body[data-ondi-route="store"]{background:#dfe6f0}
+body[data-ondi-route="store"] .app-header,body[data-ondi-route="store"] #storage-status,body[data-ondi-route="store"] .skip-link,body[data-ondi-route="store"] .staff-help-fab{display:none}
 body[data-ondi-route="store"] .page{max-width:none;padding:0}
-.sk-stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 12px;background:radial-gradient(circle at 50% 0,#f8fafc,#e2e7ee 72%)}
-.sk{position:relative;width:min(440px,100%);display:flex;flex-direction:column;background:#121a26;padding:12px;border-radius:32px;box-shadow:0 26px 60px #1b2b4526;min-height:min(800px,calc(100dvh - 116px))}
-.sk-screen{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:23px;overflow:hidden;font-size:17px;line-height:1.45;color:#16202e}
-.sk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:15px 18px;background:#1f2a3a;color:#fff}
-.sk-brand{display:grid;gap:2px;min-width:0}
-.sk-brand strong{font-size:21px;letter-spacing:-.02em;line-height:1.25}
-.sk-brand span{font-size:13px;color:#c6d2e2}
-.sk-clock{flex:none;font-size:14px;color:#c6d2e2}
-.sk-tabs{display:flex;gap:2px;flex:none;padding:0 12px;background:#1f2a3a;color:#c6d2e2;font-size:14px}
-.sk-tabs span{padding:9px 12px;border-radius:8px 8px 0 0}
-.sk-tabs .on{background:#fff;color:#1f2a3a;font-weight:750}
-.sk-body{flex:1 1 auto;padding:18px;overflow:auto}
-.sk-step{margin:0 0 14px;font-size:19px;font-weight:750;color:#16202e}
-.sk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sk-item{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:10px;border:1px solid #d7dfe8;border-radius:14px;background:#fff;color:#16202e;font-size:15px;font-weight:400;text-align:left;line-height:1.35}
+.sk-stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 14px;background:radial-gradient(circle at 50% 0,#f8fafc,#dde4ef 74%)}
+.sk-presenter-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(980px,100%);padding:10px 14px;border:1px solid #cfd9e7;border-radius:16px;background:#ffffffeb;box-shadow:0 8px 24px #16233a14}
+.sk-bar-group{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sk-bar-div{width:1px;height:24px;background:#d6dfec;margin:0 4px}
+.sk-pill{min-height:42px;padding:7px 14px;border:1px solid #c4d0e0;border-radius:999px;background:#fff;color:#27364b;font-size:14px;font-weight:700;line-height:1.2}
+.sk-pill:hover{border-color:#2456d3;background:#f4f7ff}
+.sk-pill.on{background:#1d2b40;border-color:#1d2b40;color:#fff}
+.sk-pill.on:hover{background:#0f172a;border-color:#0f172a;color:#fff}
+.sk-pill-easy{border-color:#2456d3;color:#173f9f;background:#edf2ff}
+.sk-pill-easy.on{background:#2456d3;border-color:#2456d3;color:#fff;box-shadow:0 6px 18px #2456d340}
+.sk-pill-easy.on:hover{background:#173f9f;border-color:#173f9f;color:#fff}
+.sk-workspace{display:flex;align-items:flex-start;justify-content:center;gap:22px;width:min(980px,100%)}
+.sk{position:relative;width:min(500px,100%);display:flex;flex-direction:column;background:#121a26;padding:12px;border-radius:32px;box-shadow:0 26px 60px #1b2b4530;height:min(760px,calc(100dvh - 116px));max-height:calc(100dvh - 116px);min-height:540px;transition:box-shadow .22s ease}
+.hero-bottom>button.hero-store-cta{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:7px 14px;border:1.5px solid #2456d3;border-radius:999px;background:#edf2ff;color:#173f9f;font-size:14px;font-weight:750;margin-left:auto;width:auto}
+.hero-bottom>button.hero-store-cta:hover{background:#2456d3;color:#fff}
+.sk.sk-easy-on{box-shadow:0 0 0 4px #2456d3,0 26px 60px #2456d338}
+.sk-screen{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:23px;overflow:hidden;font-size:15px;line-height:1.4;color:#16202e}
+.sk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:13px 16px;background:#1b2432;color:#fff}
+.sk-brand{display:grid;gap:1px;min-width:0}
+.sk-brand strong{font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.sk-brand span{font-size:11.5px;color:#b8c7dc;letter-spacing:.04em}
+.sk-head-right{display:flex;align-items:center;gap:8px;flex:none}
+.sk-clock{font-size:12.5px;color:#c6d2e2}
+.sk-mode-chip{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:750;background:#334155;color:#e2e8f0}
+.sk-promo{flex:none;padding:6px 14px;background:#b91c1c;color:#fff;font-size:11.5px;font-weight:650;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
+.sk-promo em{font-style:normal;background:#fff;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:800}
+.sk-tabs{display:flex;gap:3px;flex:none;padding:6px 10px 0;background:#1b2432}
+.sk-tab{flex:1;min-height:38px;padding:7px 4px;border:0;border-radius:8px 8px 0 0;background:#2a374b;color:#cbd5e1;font-size:12.5px;font-weight:650;line-height:1.2}
+.sk-tab.on{background:#fff;color:#16202e;font-weight:800}
+.sk-body{flex:1 1 auto;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sk-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sk-dine-row{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
+.sk-dine-btn{min-height:34px;padding:5px 10px;border:0;background:#f8fafc;color:#475569;font-size:12px;font-weight:700}
+.sk-dine-btn.on{background:#1b2432;color:#fff}
+.sk-step{margin:0;font-size:17px;font-weight:800;color:#16202e}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sk-item{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;padding:8px 7px;border:1px solid #d7dfe8;border-radius:11px;background:#fff;color:#16202e;font-size:12.5px;font-weight:400;text-align:left;line-height:1.28}
 .sk-item:hover{border-color:#2456d3;background:#f6f8ff}
-.sk-item strong{font-size:15px;font-weight:700}
-.sk-price{font-size:16px;font-weight:750}
-.sk-art{display:block;height:72px;border-radius:10px;background:#f1f4f9}
-.sk-art-burger{background:linear-gradient(#f7d9a8 0 46%,#c9803c 46% 72%,#f0c98a 72%)}
-.sk-art-chicken{background:linear-gradient(#f9e0b5 0 46%,#c98a3c 46% 72%,#f2d3a2 72%)}
-.sk-art-shrimp{background:linear-gradient(#fbe6c9 0 46%,#e2a05c 46% 72%,#f7dcb6 72%)}
-.sk-art-drink{background:linear-gradient(#e7eef7,#cdd9ea)}
-.sk-art-fries{background:linear-gradient(#f7e0a8,#e2bb62)}
-.sk-art-shake{background:linear-gradient(#fbeedd,#f2d7b6)}
-.sk-sheet{flex:none;display:grid;gap:10px;margin:0 12px 10px;padding:14px 16px;border:1px solid #dde4ee;border-radius:16px;background:#fff;box-shadow:0 -8px 22px #16233a22}
-.sk-sheet-title{margin:0;font-size:17px;font-weight:750}
-.sk-row{display:flex;gap:10px;flex-wrap:wrap}
+.sk-item strong{font-size:12.5px;font-weight:750;word-break:keep-all}
+.sk-item-sub{font-size:10.5px;color:#64748b;line-height:1.25}
+.sk-badge{position:absolute;top:6px;left:6px;padding:2px 5px;border-radius:4px;background:#dc2626;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.02em}
+.sk-badge.new{background:#2563eb}
+.sk-price{font-size:13px;font-weight:800;color:#0f172a;margin-top:auto}
+.sk-art{display:grid;place-items:center;height:58px;border-radius:8px;background:#f1f5f9;overflow:hidden}
+.sk-art svg{width:46px;height:46px}
+.sk-art-burger{background:linear-gradient(180deg,#fff3dc,#f7dfb2)}
+.sk-art-chicken{background:linear-gradient(180deg,#fff6e0,#f7e2b2)}
+.sk-art-shrimp{background:linear-gradient(180deg,#fff2e8,#f9d9be)}
+.sk-art-cheese{background:linear-gradient(180deg,#fff8d6,#f7e38c)}
+.sk-art-fries{background:linear-gradient(180deg,#fef3c7,#fde68a)}
+.sk-art-side{background:linear-gradient(180deg,#fef2f2,#fed7aa)}
+.sk-art-drink{background:linear-gradient(180deg,#e0f2fe,#bae6fd)}
+.sk-art-coffee{background:linear-gradient(180deg,#f5efe6,#dfd0be)}
+.sk-art-shake{background:linear-gradient(180deg,#fdf2f8,#fbcfe8)}
+.sk-sheet{flex:none;display:grid;gap:10px;margin:0 10px 10px;padding:14px 15px;border:2px solid #2456d3;border-radius:16px;background:#fff;box-shadow:0 -8px 26px #16233a28}
+.sk-sheet-title{margin:0;font-size:17px;font-weight:800;color:#101828}
+.sk-sheet-desc{margin:-4px 0 0;font-size:13.5px;color:#475569}
+.sk-row{display:flex;gap:8px;flex-wrap:wrap}
 .sk-row-col{flex-direction:column;flex-wrap:nowrap}
-.sk-btn{min-height:52px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#16202e;font-size:17px;font-weight:700;line-height:1.35}
+.sk-btn{min-height:48px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#16202e;font-size:15px;font-weight:750;line-height:1.3;flex:1}
+.sk-btn:hover:not(:disabled){border-color:#2456d3;background:#f4f7ff}
 .sk-btn-main{background:#2456d3;border-color:#2456d3;color:#fff}
-.sk-btn-main:disabled{background:#b9c3d1;border-color:#b9c3d1}
-.sk-btn-quiet{border:0;background:#f1f4f9;color:#3d4b5e;font-weight:650}
-.sk-note{margin:12px 0 0;font-size:14px;color:#5b6879}
-.sk-foot{display:flex;align-items:center;gap:8px;flex:none;padding:12px;border-top:1px solid #e2e8f0;background:#f7f9fc}
-.sk-foot-home{flex:none;min-height:52px;width:52px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:20px;color:#33415a}
-.sk-cart{display:grid;gap:1px;flex:1 1 auto;min-width:0;font-size:13px;color:#4a5768;line-height:1.3}
-.sk-cart strong{font-size:15px;color:#16202e}
-.sk-cart em{font-style:normal;font-weight:750;color:#16202e}
-.sk-pay{flex:none;min-height:56px;padding:12px 16px;border:0;border-radius:14px;background:#2456d3;color:#fff;font-size:18px;font-weight:750}
+.sk-btn-main:hover:not(:disabled){background:#173f9f;border-color:#173f9f;color:#fff}
+.sk-btn-main:disabled{background:#b9c3d1;border-color:#b9c3d1;color:#fff}
+.sk-btn-quiet{border:0;background:#f1f5f9;color:#334155;font-weight:700}
+.sk-btn-danger{border:1px solid #fecaca;background:#fef2f2;color:#b91c1c}
+.sk-note{margin:0;font-size:13px;color:#5b6879}
+.sk-cart-strip{flex:none;max-height:112px;overflow:auto;padding:8px 12px;border-top:1px solid #e2e8f0;background:#f8fafc;display:grid;gap:6px}
+.sk-cart-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.sk-cart-name{font-weight:700;color:#16202e;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-cart-ctrl{display:inline-flex;align-items:center;gap:5px;flex:none}
+.sk-qty-btn{min-height:30px;min-width:30px;padding:0 6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px;font-weight:800;color:#16202e}
+.sk-foot{display:grid;gap:8px;flex:none;padding:10px 12px;border-top:1px solid #dbe3ee;background:#f1f5f9}
+.sk-foot-main{display:flex;align-items:center;gap:8px}
+.sk-foot-assist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-foot-home{flex:none;min-height:48px;width:48px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:18px;color:#334155}
+.sk-cart{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;font-size:13px;color:#475569;line-height:1.25}
+.sk-cart-top{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.sk-cart strong{font-size:15px;color:#101828;white-space:nowrap}
+.sk-cart em{font-style:normal;font-size:16px;font-weight:800;color:#173f9f;white-space:nowrap}
+.sk-pay{flex:none;min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:#2456d3;color:#fff;font-size:16px;font-weight:800;white-space:nowrap}
 .sk-pay:disabled{background:#b9c3d1;color:#fff}
-.sk-staff{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;padding:6px 11px;border:1px solid #b9c3d1;border-radius:14px;background:#fff;color:#22303f;font-size:12.5px;font-weight:750;line-height:1.2;letter-spacing:-.01em}
-.sk-staff svg{width:26px;height:26px}
-.sk-receipt{display:grid;gap:6px;padding:18px;border:1px solid #dbe3ee;border-radius:16px;background:#f8fafc;text-align:center}
-.sk-receipt p{margin:0;font-size:14px;color:#5b6879}
-.sk-receipt strong{font-size:20px;color:#16202e}
-.sk-receipt .sk-number{font-size:40px;letter-spacing:.02em;color:#2456d3}
-.sk-layer{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:18px;border-radius:32px;background:#0d1522b8}
-.sk-layer-card{display:grid;gap:10px;justify-items:center;width:100%;padding:22px 18px;border-radius:20px;background:#fff;text-align:center}
-.sk-layer-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#eaf0fd;color:#2456d3;animation:skPulse 1.6s ease-out infinite}
-.sk-layer-icon svg{width:32px;height:32px}
-.sk-layer-card h2{margin:0;font-size:22px;color:#16202e}
-.sk-layer-card p{margin:0;font-size:16px;color:#33415a}
-.sk-layer-card .sk-layer-wait{font-size:14px;color:#5b6879}
-.sk-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#5a6678;text-align:center}
-.store-exit{min-height:40px;padding:7px 12px;border:1px solid #b9c3d1;border-radius:10px;background:#fff;color:#33415a;font-size:13px;font-weight:650}
+.sk-easy-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 12px;border:2px solid #2456d3;border-radius:12px;background:#edf2ff;color:#173f9f;font-size:14px;font-weight:800;line-height:1.2}
+.sk-easy-cta.on{background:#2456d3;color:#fff}
+.sk-staff{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 12px;border:1.5px solid #94a3b8;border-radius:12px;background:#fff;color:#1e293b;font-size:14px;font-weight:800;line-height:1.2}
+.sk-staff svg{width:20px;height:20px;flex:none}
+.sk-receipt{display:grid;gap:7px;padding:16px;border:1px solid #dbe3ee;border-radius:16px;background:#f8fafc;text-align:center}
+.sk-receipt p{margin:0;font-size:14px;color:#475569}
+.sk-receipt strong{font-size:19px;color:#101828}
+.sk-receipt .sk-number{font-size:38px;letter-spacing:.02em;color:#2456d3}
+.sk-card-slot{display:grid;gap:10px;justify-items:center;padding:18px 14px;border:2px dashed #2456d3;border-radius:16px;background:#edf2ff;text-align:center}
+.sk-card-visual{width:132px;height:82px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#0f172a);color:#fff;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 20px #1e3a8a38;animation:skCardBob 1.8s ease-in-out infinite}
+.sk-card-chip{width:24px;height:18px;border-radius:4px;background:#fbbf24}
+@keyframes skCardBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sk-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sk-key{min-height:54px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#101828;font-size:21px;font-weight:800}
+.sk-key:hover{border-color:#2456d3;background:#edf2ff}
+.sk-birth-box{padding:14px;border:2px solid #cbd5e1;border-radius:14px;background:#f8fafc;text-align:center;font-size:26px;font-weight:800;letter-spacing:.2em;color:#101828}
+.sk-dept-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:58px;padding:12px 15px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#101828;text-align:left}
+.sk-dept-btn strong{font-size:17px;font-weight:800}
+.sk-dept-btn span{font-size:13px;color:#475569;font-weight:500}
+.sk-dept-btn.on{border-color:#2456d3;background:#edf2ff;box-shadow:0 0 0 2px #2456d333}
+.sk-dept-btn.on strong{color:#173f9f}
+/* 온디 쉬운 모드 (After) 전용 스타일 */
+.sk.sk-easy-on .sk-screen{font-size:19px;background:#ffffff}
+.sk.sk-easy-on .sk-head{background:#173f9f;padding:14px 16px}
+.sk.sk-easy-on .sk-brand strong{font-size:23px}
+.sk.sk-easy-on .sk-brand span{font-size:14px;color:#dbeafe}
+.sk.sk-easy-on .sk-mode-chip{background:#fff;color:#173f9f;font-size:12.5px}
+.sk-easy-banner{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#edf2ff;border-bottom:2px solid #bfd1ff}
+.sk-easy-banner-text{display:grid;gap:2px}
+.sk-easy-step-tag{font-size:12px;font-weight:800;color:#173f9f}
+.sk-easy-banner-text strong{font-size:17px;color:#101828;line-height:1.35}
+.sk-tts-btn{flex:none;min-height:44px;padding:8px 12px;border:2px solid #2456d3;border-radius:12px;background:#fff;color:#173f9f;font-size:13.5px;font-weight:800}
+.sk.sk-easy-on .sk-tabs{background:#f1f5f9;padding:8px 10px;gap:6px;border-bottom:1px solid #cbd5e1}
+.sk.sk-easy-on .sk-tab{min-height:48px;border-radius:12px;background:#fff;color:#1e293b;border:1.5px solid #94a3b8;font-size:16px;font-weight:800}
+.sk.sk-easy-on .sk-tab.on{background:#2456d3;color:#fff;border-color:#2456d3}
+.sk.sk-easy-on .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sk.sk-easy-on .sk-item{padding:10px;border:2px solid #94a3b8;border-radius:16px;gap:4px}
+.sk.sk-easy-on .sk-item strong{font-size:17px;color:#101828}
+.sk.sk-easy-on .sk-item-sub{font-size:13.5px;color:#334155}
+.sk.sk-easy-on .sk-price{font-size:18px;color:#173f9f}
+.sk.sk-easy-on .sk-art{height:58px}
+.sk.sk-easy-on .sk-art svg{width:48px;height:48px}
+.sk.sk-easy-on .sk-step{font-size:22px;color:#101828}
+.sk.sk-easy-on .sk-btn{min-height:62px;font-size:19px;border-width:2px}
+.sk.sk-easy-on .sk-pay{min-height:60px;font-size:18px;padding:12px 18px}
+.sk.sk-easy-on .sk-pay:not(:disabled){animation:skGuidePulse 1.8s ease-out infinite}
+.sk.sk-easy-on .sk-dine-big{display:grid;grid-template-columns:1fr;gap:12px}
+.sk.sk-easy-on .sk-dine-card{min-height:92px;padding:16px 18px;border:2.5px solid #2456d3;border-radius:18px;background:#fff;color:#101828;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sk.sk-easy-on .sk-dine-card:hover{background:#edf2ff}
+.sk.sk-easy-on .sk-dine-card strong{display:block;font-size:22px;color:#173f9f}
+.sk.sk-easy-on .sk-dine-card span{display:block;font-size:15px;color:#334155;margin-top:3px}
+.sk.sk-easy-on .sk-dept-btn{min-height:74px;border-width:2px;border-color:#64748b}
+.sk.sk-easy-on .sk-dept-btn strong{font-size:21px}
+.sk.sk-easy-on .sk-dept-btn span{font-size:15px;color:#1e293b}
+@keyframes skGuidePulse{0%,100%{box-shadow:0 0 0 0 #2456d366}60%{box-shadow:0 0 0 10px #2456d300}}
+/* 키오스크 내부 도움 요청 오버레이 */
+.sk-layer{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;border-radius:32px;background:#0d1522c4}
+.sk-layer-card{display:grid;gap:10px;justify-items:stretch;width:100%;padding:20px 18px;border-radius:20px;background:#fff;text-align:center}
+.sk-layer-icon{margin:0 auto;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#eaf0fd;color:#2456d3;animation:skPulse 1.6s ease-out infinite}
+.sk-layer-icon svg{width:30px;height:30px}
+.sk-layer-card h2{margin:0;font-size:21px;color:#101828}
+.sk-layer-card p{margin:0;font-size:15px;color:#33415a;line-height:1.45}
+.sk-layer-card .sk-layer-wait{font-size:14px;font-weight:750;color:#173f9f;background:#edf2ff;padding:8px 10px;border-radius:10px}
+/* 발표용 매장 직원 단말 알림 패널 */
+.sk-staff-panel{width:320px;flex:none;display:grid;gap:12px;padding:18px;border:1.5px solid #cbd5e1;border-radius:22px;background:#fff;box-shadow:0 16px 38px #16233a18;transition:border-color .2s,box-shadow .2s}
+.sk-staff-panel.alert{border-color:#dc2626;box-shadow:0 0 0 3px #fecaca,0 16px 38px #991b1b26}
+.sk-staff-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sk-staff-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#f1f5f9;color:#475569}
+.sk-staff-panel.alert .sk-staff-badge{background:#fee2e2;color:#b91c1c}
+.sk-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8}
+.sk-staff-panel.alert .sk-dot{background:#dc2626;animation:skPulse 1.3s ease-out infinite}
+.sk-staff-panel h3{margin:0;font-size:18px;color:#101828}
+.sk-staff-meta{display:grid;gap:6px;margin:0;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13.5px}
+.sk-staff-meta div{display:flex;justify-content:space-between;gap:10px}
+.sk-staff-meta dt{color:#64748b;font-weight:650}
+.sk-staff-meta dd{margin:0;color:#101828;font-weight:750;text-align:right}
+.sk-staff-note{margin:0;font-size:13px;color:#475569;line-height:1.5}
+.sk-tools{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#5a6678;text-align:center}
+.store-exit{min-height:40px;padding:7px 12px;border:1px solid #b9c3d1;border-radius:10px;background:#fff;color:#33415a;font-size:13px;font-weight:700}
 @keyframes skPulse{0%,100%{box-shadow:0 0 0 0 #2456d344}55%{box-shadow:0 0 0 14px #2456d300}}
+@media(max-width:860px){
+ .sk-workspace{flex-direction:column;align-items:center}
+ .sk-staff-panel{width:min(500px,100%)}
+}
 
 /* v25: 넓은 화면에서는 설정 메뉴가 머리글을 밀어내지 않도록 작은 펼침 패널로 보여 줍니다. */
 @media(min-width:981px){
@@ -1832,15 +1941,10 @@ body[data-ondi-route="store"] .page{max-width:none;padding:0}
  .utility-menu .utilities{position:absolute;right:0;top:calc(100% + 8px);width:max-content;max-width:min(760px,calc(100vw - 48px));display:flex;flex-wrap:wrap;gap:8px;margin-top:0;padding:12px;border:1px solid #dfe5ec;border-radius:14px;background:#fff;box-shadow:0 14px 34px #16233a24;z-index:30}
  .utility-menu .utilities>button{flex:0 1 auto;white-space:nowrap;min-height:50px;font-size:16px}
 }
-/* v25: 발표 화면(넓은 모니터)에서 키오스크가 작게 보이지 않도록 크게 보여 줍니다. */
+/* v26: 발표 화면(넓은 모니터)에서 키오스크와 직원 단말이 시원하게 보이도록 조정합니다. */
 @media(min-width:1200px){
- .sk{width:min(560px,100%);min-height:min(880px,calc(100dvh - 96px))}
- .sk-screen{font-size:19px}
- .sk-brand strong{font-size:24px}
- .sk-step{font-size:21px}
- .sk-item strong{font-size:17px}
- .sk-price{font-size:18px}
- .sk-art{height:96px}
+ .sk{width:min(540px,100%);height:min(780px,calc(100dvh - 116px));max-height:calc(100dvh - 116px)}
+ .sk-staff-panel{width:340px}
 }
 /* v25: 모바일 세로 화면(360~480px)에서 핵심 선택지와 다음 단계가 한눈에 들어오도록 여백만 압축 */
 @media(max-width:480px){
@@ -3262,40 +3366,170 @@ var OndiApp=(()=>{
   const count=working?current.session.events.staff||0:0;
   modal('직원 도움 요청',`<section class="staff-call"><p class="staff-call-icon" aria-hidden="true">${staffIcon()}</p><h3>직원을 불렀어요.</h3><p>이 연습에서는 실제 매장 직원에게 연결되지 않아요. 연습 화면에서 필요한 도움을 이어서 찾아볼게요.</p>${working?`<dl class="details staff-call-details"><div><dt>연습 중인 내용</dt><dd>${esc(name(current.lesson.module_id))} · ${esc(current.lesson.title)}</dd></div><div><dt>이번 연습의 호출</dt><dd>${count}번째 호출 · 시연 기록(CSV)에 함께 남아요</dd></div></dl>`:'<p class="small muted">연습을 시작한 뒤에 부르면 그 연습의 시연 기록(CSV)에 호출 횟수가 남아요.</p>'}<div class="actions">${working?button('staff-listen','안내 다시 듣기','primary')+button('staff-target',current.helpTarget?'누를 곳 표시 끄기':'누를 곳 표시로 도움받기'):''}${button('close',working?'닫고 계속하기':'닫기',working?'':'primary')}</div></section>`,null,'staff-help');
  }
- /* v25: 실제 매장 모드 — 일반 키오스크 화면에 공용 도움 버튼만 얹은 모습을 발표·시연할 때 보여 줍니다. */
- const storeMenu=[{id:'bulgogi',name:'소고기버거 세트',price:8900,art:'burger'},{id:'chicken',name:'치킨버거 세트',price:8500,art:'chicken'},{id:'shrimp',name:'새우버거 세트',price:8200,art:'shrimp'},{id:'cola',name:'제로 콜라 L',price:2700,art:'drink'},{id:'fries',name:'감자튀김 L',price:3200,art:'fries'},{id:'shake',name:'바닐라 쉐이크',price:3800,art:'shake'}];
- const storeDepts=[['internal','내과'],['ortho','정형외과'],['pedia','소아청소년과']];
- let storeKind='burger',storeStage='menu',storeCart=0,storeMoney=0,storePick=null,storeDept='',storeOrder='',storeStaffOpen=false;
- function storeClock(){const d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');}
- function storeStaffBtn(){return `<button type="button" class="sk-staff" data-action="store-staff" aria-label="직원 호출">${staffIcon()}<span>직원 호출</span></button>`;}
- function storeFoot(){
-  const first=storeStage==='menu'?'store-exit':'store-reset';
-  return `<div class="sk-foot"><button type="button" class="sk-foot-home" data-action="${first}" aria-label="${storeStage==='menu'?'처음 화면으로':'주문 처음부터'}">↺</button><span class="sk-cart"><span>장바구니</span><strong>${storeCart}개</strong><em>${money(storeMoney)}</em></span><button type="button" class="sk-pay" data-action="store-pay"${storeCart?'':' disabled'}>주문하기</button>${storeStaffBtn()}</div>`;
+ /* v26: 실제 매장 모드 — 일반 키오스크(Before) ↔ 온디 쉬운 모드(After) 전환 + 매장 직원 단말 실시간 알림 */
+ const storeCatalog=[
+  {id:'bulgogi_set',tab:'set',kind:'burger',name:'소고기버거 세트',en:'SIGNATURE BEEF SET',desc:'감자튀김, 콜라 포함',price:8900,art:'burger',badge:'BEST'},
+  {id:'chicken_set',tab:'set',kind:'burger',name:'치킨버거 세트',en:'CRISPY CHICKEN SET',desc:'감자튀김, 콜라 포함',price:8500,art:'chicken',badge:'HOT'},
+  {id:'shrimp_set',tab:'set',kind:'burger',name:'새우버거 세트',en:'SHRIMP DELUXE SET',desc:'감자튀김, 콜라 포함',price:8200,art:'shrimp',badge:''},
+  {id:'cheese_set',tab:'set',kind:'burger',name:'더블치즈 세트',en:'DOUBLE CHEESE SET',desc:'감자튀김, 콜라 포함',price:7900,art:'cheese',badge:'NEW'},
+  {id:'bulgogi_only',tab:'burger',kind:'burger',name:'소고기버거',en:'BEEF BURGER',desc:'버거 단품',price:6500,art:'burger',badge:'BEST'},
+  {id:'chicken_only',tab:'burger',kind:'burger',name:'치킨버거',en:'CHICKEN BURGER',desc:'버거 단품',price:6100,art:'chicken',badge:''},
+  {id:'shrimp_only',tab:'burger',kind:'burger',name:'새우버거',en:'SHRIMP BURGER',desc:'버거 단품',price:5800,art:'shrimp',badge:''},
+  {id:'cheese_only',tab:'burger',kind:'burger',name:'치즈버거',en:'CHEESE BURGER',desc:'버거 단품',price:5200,art:'cheese',badge:''},
+  {id:'fries',tab:'side',kind:'side',name:'감자튀김',en:'FRENCH FRIES',desc:'바삭한 감자튀김',price:2600,art:'fries',badge:'BEST'},
+  {id:'cheesestick',tab:'side',kind:'side',name:'치즈스틱 2조각',en:'CHEESE STICKS',desc:'고소한 모짜렐라',price:2900,art:'side',badge:''},
+  {id:'corn',tab:'side',kind:'side',name:'콘샐러드',en:'CORN SALAD',desc:'부드러운 옥수수',price:2200,art:'side',badge:''},
+  {id:'cola',tab:'drink',kind:'drink',name:'제로 콜라',en:'ZERO COLA',desc:'시원한 탄산음료',price:2400,art:'drink',badge:''},
+  {id:'americano',tab:'drink',kind:'drink',name:'아메리카노',en:'AMERICANO',desc:'따뜻하게 또는 차갑게',price:2800,art:'coffee',badge:''},
+  {id:'shake',tab:'drink',kind:'drink',name:'바닐라 쉐이크',en:'VANILLA SHAKE',desc:'달콤한 밀크쉐이크',price:3600,art:'shake',badge:'NEW'}
+ ];
+ const storeTabs=[['set','인기 세트','세트'],['burger','단품 버거','버거'],['side','사이드','사이드'],['drink','음료','음료']];
+ const storeDepts=[
+  {id:'internal',name:'내과',en:'INTERNAL MED',symptom:'감기, 배탈, 혈압, 만성질환',floor:'2층 201호'},
+  {id:'ortho',name:'정형외과',en:'ORTHOPEDICS',symptom:'무릎, 허리, 어깨, 관절 통증',floor:'3층 304호'},
+  {id:'ent',name:'이비인후과',en:'ENT CLINIC',symptom:'코막힘, 목 통증, 귀 불편함',floor:'2층 205호'},
+  {id:'eye',name:'안과',en:'OPHTHALMOLOGY',symptom:'눈 침침함, 충혈, 시력 검사',floor:'4층 402호'}
+ ];
+ let storeKind='burger',storeEasy=false,storeStage='dine',storeTab='set',storeDine='매장 식사',storeItems=[],storePick=null,storePayMethod='신용카드',storeOrder='',storeBirth='',storeDept='',storeStaffOpen=false,storeStaffCalled=false,storeStaffCallNo=7,storeCallStep='',storeCallTime='';
+ function storeArtSvg(art){
+  if(art==='burger'||art==='chicken'||art==='shrimp'||art==='cheese'){
+   const patty=art==='chicken'?'#d97706':art==='shrimp'?'#ea580c':art==='cheese'?'#ca8a04':'#7c2d12';
+   return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 28c0-10 9-16 20-16s20 6 20 16H12z" fill="#e5a14d"/><rect x="10" y="29" width="44" height="5" rx="2.5" fill="#22c55e"/><rect x="11" y="34" width="42" height="7" rx="3.5" fill="${patty}"/><rect x="13" y="42" width="38" height="8" rx="4" fill="#d9923b"/></svg>`;
+  }
+  if(art==='fries'||art==='side'){
+   return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="14" width="6" height="24" rx="2" fill="#f59e0b"/><rect x="26" y="10" width="6" height="28" rx="2" fill="#fbbf24"/><rect x="34" y="13" width="6" height="25" rx="2" fill="#f59e0b"/><rect x="41" y="17" width="5" height="21" rx="2" fill="#fbbf24"/><path d="M15 32h34l-4 20H19z" fill="#dc2626"/></svg>`;
+  }
+  const cup=art==='coffee'?'#92400e':art==='shake'?'#f472b6':'#2563eb';
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M35 8l4 2-4 14h-4z" fill="#ef4444"/><rect x="17" y="20" width="30" height="5" rx="2.5" fill="#94a3b8"/><path d="M20 25h24l-3 28H23z" fill="${cup}"/><rect x="25" y="33" width="14" height="10" rx="3" fill="#ffffffcc"/></svg>`;
  }
- function storeHospitalFoot(){return `<div class="sk-foot"><button type="button" class="sk-foot-home" data-action="store-exit" aria-label="처음 화면으로">↺</button><span class="sk-cart"><span>접수</span><strong>${storeStage==='done'?'접수 완료':storeDept?'진료과 선택 완료':'진료과 선택'}</strong></span>${storeStaffBtn()}</div>`;}
+ function storeClock(){const d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');}
+ function storeCount(){return storeItems.reduce((a,b)=>a+b.qty,0);}
+ function storeTotal(){return storeItems.reduce((a,b)=>a+b.price*b.qty,0);}
+ function storeStageLabel(){
+  if(storeKind==='hospital'){
+   if(storeStage==='birth')return '환자 생년월일 입력';
+   if(storeStage==='dept')return '진료과 선택';
+   return '접수 완료';
+  }
+  if(storeStage==='dine')return '식사 장소 선택';
+  if(storeStage==='menu')return '메뉴 고르기';
+  if(storeStage==='pay')return '결제 수단 선택';
+  if(storeStage==='card')return '카드 투입 대기';
+  return '주문 완료';
+ }
+ function storeEasyPrompt(){
+  if(storeKind==='hospital'){
+   if(storeStage==='birth')return ['1단계 / 3','생년월일 6자리를 눌러 주세요.'];
+   if(storeStage==='dept')return ['2단계 / 3','진료받을 과를 하나 눌러 주세요.'];
+   return ['완료','접수가 끝났습니다. 대기번호를 확인해 주세요.'];
+  }
+  if(storeStage==='dine')return ['1단계 / 4','매장에서 드실지, 포장할지 골라 주세요.'];
+  if(storeStage==='menu')return storeCount()?['2단계 / 4','더 담거나 아래 파란 주문하기를 눌러 주세요.']:['2단계 / 4','원하시는 메뉴를 눌러 장바구니에 담아 주세요.'];
+  if(storeStage==='pay')return ['3단계 / 4','주문 금액을 확인하고 결제 방법을 골라 주세요.'];
+  if(storeStage==='card')return ['3단계 / 4','아래 카드 투입구에 카드를 꽂아 주세요.'];
+  return ['완료','주문이 끝났습니다. 화면의 번호를 확인해 주세요.'];
+ }
+ function storeSpeakCurrent(){
+  const p=storeEasyPrompt();
+  const txt=p[1];
+  try{
+   if(window.speechSynthesis){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang='ko-KR';u.rate=0.92;
+    window.speechSynthesis.speak(u);
+    toast('음성 안내: '+txt);
+    return;
+   }
+  }catch(_){}
+  toast('안내: '+txt);
+ }
+ function storeEasyBanner(){
+  if(!storeEasy)return '';
+  const [tag,text]=storeEasyPrompt();
+  return `<div class="sk-easy-banner"><div class="sk-easy-banner-text"><span class="sk-easy-step-tag">온디 쉬운 모드 (${tag})</span><strong>${esc(text)}</strong></div><button type="button" class="sk-tts-btn" data-action="store-speak">소리 듣기</button></div>`;
+ }
+ function storeEasyToggleBtn(){
+  return `<button type="button" class="sk-easy-cta${storeEasy?' on':''}" data-action="store-easy-toggle" aria-pressed="${storeEasy}"><span>${storeEasy?'쉬운 모드 켜짐':'온디 쉬운 모드'}</span></button>`;
+ }
+ function storeStaffBtn(){return `<button type="button" class="sk-staff" data-action="store-staff" aria-label="도움 요청 및 직원 호출">${staffIcon()}<span>도움 요청</span></button>`;}
+ function storeCartStrip(){
+  if(storeKind!=='burger'||storeStage!=='menu'||!storeItems.length)return '';
+  return `<div class="sk-cart-strip" aria-label="담긴 메뉴">${storeItems.map((it,idx)=>`<div class="sk-cart-line"><span class="sk-cart-name">${esc(it.label)} (${money(it.price*it.qty)})</span><span class="sk-cart-ctrl"><button type="button" class="sk-qty-btn" data-action="store-qty" data-value="${idx}:-1" aria-label="수량 줄이기">-</button><strong>${it.qty}</strong><button type="button" class="sk-qty-btn" data-action="store-qty" data-value="${idx}:1" aria-label="수량 늘리기">+</button></span></div>`).join('')}</div>`;
+ }
+ function storeFoot(){
+  const cnt=storeCount(),tot=storeTotal();
+  const backAct=(storeStage==='dine'||storeStage==='menu')?'store-reset':'store-back';
+  const backLabel=(storeStage==='dine'||storeStage==='menu')?'처음부터':'이전으로';
+  const showPay=storeStage==='menu';
+  return `${storeCartStrip()}<div class="sk-foot"><div class="sk-foot-main"><button type="button" class="sk-foot-home" data-action="${backAct}" aria-label="${backLabel}" title="${backLabel}">${storeStage==='pay'||storeStage==='card'?'←':'↺'}</button><span class="sk-cart"><span class="sk-cart-top"><span>${esc(storeDine)}</span><strong>${cnt}개</strong></span><em>${money(tot)}</em></span>${showPay?`<button type="button" class="sk-pay" data-action="store-pay"${cnt?'':' disabled'}>${storeEasy?'주문하고 결제':'주문하기'}</button>`:''}</div><div class="sk-foot-assist">${storeEasyToggleBtn()}${storeStaffBtn()}</div></div>`;
+ }
+ function storeHospitalFoot(){
+  const statusText=storeStage==='done'?'접수 완료':storeStage==='dept'?'진료과 선택 중':'본인 확인 중';
+  return `<div class="sk-foot"><div class="sk-foot-main"><button type="button" class="sk-foot-home" data-action="store-reset" aria-label="처음부터" title="처음부터">↺</button><span class="sk-cart"><span class="sk-cart-top"><span>원무 접수</span><strong>${statusText}</strong></span></span></div><div class="sk-foot-assist">${storeEasyToggleBtn()}${storeStaffBtn()}</div></div>`;
+ }
  function storeBurger(){
-  const head=`<div class="sk-head"><div class="sk-brand"><strong>한입버거</strong><span>매장 주문</span></div><span class="sk-clock">${storeClock()}</span></div>`;
-  if(storeStage==='done')return head+`<div class="sk-body"><p class="sk-step">결제가 완료되었습니다</p><div class="sk-receipt"><p>주문번호</p><strong class="sk-number">${storeOrder}</strong><p>대기번호</p><strong>42번</strong><p>주문하신 메뉴를 준비하고 있어요. 화면에 번호가 뜨면 받아 주세요.</p></div></div>`+storeFoot();
-  if(storeStage==='pay')return head+`<div class="sk-body"><p class="sk-step">주문 내용을 확인해 주세요</p><div class="sk-receipt"><p>총 ${storeCart}개</p><strong class="sk-number" style="font-size:30px">${money(storeMoney)}</strong></div><p class="sk-step">결제 수단을 선택해 주세요</p><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-card">신용카드</button><button type="button" class="sk-btn" data-action="store-card">간편결제</button></div><p class="sk-note">선택하면 카드 투입구 안내로 넘어갑니다.</p></div>`+storeFoot();
-  const item=storePick?storeMenu.find(i=>i.id===storePick):null;
-  return head+'<div class="sk-tabs"><span class="on">세트</span><span>버거</span><span>사이드</span><span>음료</span></div><div class="sk-body"><div class="sk-grid">'+storeMenu.map(i=>`<button type="button" class="sk-item" data-action="store-item" data-value="${i.id}"><span class="sk-art sk-art-${i.art}" aria-hidden="true"></span><strong>${esc(i.name)}</strong><span class="sk-price">${money(i.price)}</span></button>`).join('')+'</div></div>'+(item?`<div class="sk-sheet"><p class="sk-sheet-title">${esc(item.name)}</p><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-add" data-value="set">세트로 담기 · ${money(item.price)}</button><button type="button" class="sk-btn" data-action="store-add" data-value="only">단품으로 담기 · ${money(item.price-2400)}</button></div><button type="button" class="sk-btn sk-btn-quiet" data-action="store-close-sheet">닫기</button></div>`:'')+storeFoot();
+  const head=`<div class="sk-head"><div class="sk-brand"><strong>한입버거</strong><span>${storeEasy?'큰 글씨 주문 화면':'SELF ORDER KIOSK #02'}</span></div><div class="sk-head-right"><span class="sk-mode-chip">${storeEasy?'ONDI 쉬운 모드':'일반 키오스크'}</span><span class="sk-clock">${storeClock()}</span></div></div>`;
+  const promo=storeEasy?'':`<div class="sk-promo"><span><em>EVENT</em> 콤보 15% 할인, 모바일 쿠폰 및 멤버십 적립</span><span>2번 기기</span></div>`;
+  if(storeStage==='done'){
+   return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">결제가 완료되었습니다</p><div class="sk-receipt"><p>${esc(storeDine)} 주문번호</p><strong class="sk-number">${storeOrder}</strong><p>호출 대기번호</p><strong>42번</strong><p>${storeItems.map(i=>esc(i.label)+' '+i.qty+'개').join(', ')}</p><p>화면 위 전광판에 42번이 뜨면 음식을 받아 주세요.</p></div><button type="button" class="sk-btn sk-btn-main" data-action="store-reset">새 주문 시작하기</button></div>`+storeFoot();
+  }
+  if(storeStage==='card'){
+   return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">${esc(storePayMethod)} 결제 진행</p><div class="sk-card-slot"><div class="sk-card-visual"><div class="sk-card-chip"></div><span style="font-size:11px;opacity:.9">ONDI PAY CARD</span></div><p style="margin:0;font-weight:750;color:#101828">${storeEasy?'아래 카드 꽂는 곳에 카드를 넣어 주세요.':'IC 카드를 단말기 투입구에 끝까지 삽입해 주세요.'}</p><strong style="font-size:22px;color:#173f9f">${money(storeTotal())}</strong></div><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-card-done">카드 꽂기 (결제 완료 시연)</button><button type="button" class="sk-btn" data-action="store-back">이전</button></div></div>`+storeFoot();
+  }
+  if(storeStage==='pay'){
+   return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">${storeEasy?'주문한 내용을 확인해 주세요':'ORDER SUMMARY / PAYMENT'}</p><div class="sk-receipt"><p>${esc(storeDine)} (총 ${storeCount()}개)</p><p>${storeItems.map(i=>esc(i.label)+' x'+i.qty).join(', ')}</p><strong class="sk-number" style="font-size:32px">${money(storeTotal())}</strong></div><p class="sk-step">${storeEasy?'결제 방법을 눌러 주세요':'결제 수단 선택'}</p><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-card" data-value="신용카드">${storeEasy?'신용카드로 결제':'신용/체크카드'}</button><button type="button" class="sk-btn" data-action="store-card" data-value="간편결제">${storeEasy?'휴대폰 간편결제':'페이/QR 결제'}</button></div><p class="sk-note">실제 매장이 아닌 발표 시연 화면으로 돈이 결제되지 않습니다.</p></div>`+storeFoot();
+  }
+  if(storeStage==='dine'){
+   return head+promo+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">${storeEasy?'어디에서 드시겠어요?':'SELECT DINING OPTION'}</p><div class="${storeEasy?'sk-dine-big':'sk-row'}"><button type="button" class="${storeEasy?'sk-dine-card':'sk-btn sk-btn-main'}" data-action="store-dine" data-value="매장 식사"><div><strong>${storeEasy?'매장에서 먹고 가기':'DINE IN (매장)'}</strong><span>${storeEasy?'쟁반에 담아 드려요':'매장 내 식사'}</span></div></button><button type="button" class="${storeEasy?'sk-dine-card':'sk-btn'}" data-action="store-dine" data-value="포장하기"><div><strong>${storeEasy?'포장해서 가져가기':'TAKE OUT (포장)'}</strong><span>${storeEasy?'봉투에 담아 드려요':'테이크아웃'}</span></div></button></div><p class="sk-note">${storeEasy?'누르기 어려우면 아래 도움 요청을 눌러 주세요.':'주문 시작 후 60초 미입력 시 초기화됩니다.'}</p></div>`+storeFoot();
+  }
+  const visible=storeCatalog.filter(i=>i.tab===storeTab);
+  const item=storePick?storeCatalog.find(i=>i.id===storePick):null;
+  let sheet='';
+  if(item){
+   if(item.kind==='burger'){
+    const isSet=item.tab==='set';
+    const setPrice=isSet?item.price:item.price+2400;
+    const onlyPrice=isSet?item.price-2400:item.price;
+    const baseName=item.name.replace(' 세트','');
+    sheet=`<div class="sk-sheet"><p class="sk-sheet-title">${esc(baseName)} 구성 선택</p><p class="sk-sheet-desc">${storeEasy?'감자튀김과 콜라를 함께 드실지 골라 주세요.':'옵션을 선택해 주세요.'}</p><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-add" data-value="set">세트 담기 (${money(setPrice)})</button><button type="button" class="sk-btn" data-action="store-add" data-value="only">버거만 담기 (${money(onlyPrice)})</button></div><button type="button" class="sk-btn sk-btn-quiet" data-action="store-close-sheet">취소</button></div>`;
+   }else{
+    sheet=`<div class="sk-sheet"><p class="sk-sheet-title">${esc(item.name)}</p><p class="sk-sheet-desc">${esc(item.desc)}</p><div class="sk-row"><button type="button" class="sk-btn sk-btn-main" data-action="store-add" data-value="regular">${storeEasy?'보통 크기 담기':'M 사이즈'} (${money(item.price)})</button><button type="button" class="sk-btn" data-action="store-add" data-value="large">${storeEasy?'큰 크기 담기':'L 사이즈'} (${money(item.price+600)})</button></div><button type="button" class="sk-btn sk-btn-quiet" data-action="store-close-sheet">취소</button></div>`;
+   }
+  }
+  const tabsHtml=`<div class="sk-tabs" role="tablist">${storeTabs.map(([id,easyLabel,normLabel])=>`<button type="button" class="sk-tab${storeTab===id?' on':''}" data-action="store-tab" data-value="${id}" role="tab" aria-selected="${storeTab===id}">${storeEasy?easyLabel:normLabel}</button>`).join('')}</div>`;
+  const subBar=storeEasy?'':`<div class="sk-subbar"><span class="sk-note">메뉴를 선택해 주세요</span><div class="sk-dine-row"><button type="button" class="sk-dine-btn${storeDine==='매장 식사'?' on':''}" data-action="store-dine-inline" data-value="매장 식사">매장</button><button type="button" class="sk-dine-btn${storeDine==='포장하기'?' on':''}" data-action="store-dine-inline" data-value="포장하기">포장</button></div></div>`;
+  return head+promo+storeEasyBanner()+tabsHtml+`<div class="sk-body">${subBar}<div class="sk-grid">`+visible.map(i=>`<button type="button" class="sk-item" data-action="store-item" data-value="${i.id}">${!storeEasy&&i.badge?`<span class="sk-badge${i.badge==='NEW'?' new':''}">${i.badge}</span>`:''}<span class="sk-art sk-art-${i.art}">${storeArtSvg(i.art)}</span><strong>${esc(i.name)}</strong><span class="sk-item-sub">${esc(storeEasy?i.desc:i.en)}</span><span class="sk-price">${money(i.price)}</span></button>`).join('')+'</div></div>'+sheet+storeFoot();
  }
  function storeHospital(){
-  const head=`<div class="sk-head"><div class="sk-brand"><strong>온디연습병원</strong><span>원무과 접수</span></div><span class="sk-clock">${storeClock()}</span></div>`;
-  if(storeStage==='done')return head+`<div class="sk-body"><p class="sk-step">접수가 완료되었습니다</p><div class="sk-receipt"><p>진료과</p><strong>${(storeDepts.find(d=>d[0]===storeDept)||['',''])[1]}</strong><p>대기번호</p><strong class="sk-number">A-027</strong><p>앞에 2명이 기다리고 있어요. 대기 화면에서 번호를 확인해 주세요.</p></div></div>`+storeHospitalFoot();
-  return head+'<div class="sk-body"><p class="sk-step">어떤 진료를 받으시나요?</p><div class="sk-row sk-row-col">'+storeDepts.map(d=>`<button type="button" class="sk-btn${storeDept===d[0]?' sk-btn-main':''}" data-action="store-dept" data-value="${d[0]}">${d[1]}</button>`).join('')+`</div><p class="sk-note">목록에 없는 진료는 원무과 직원에게 문의해 주세요.</p><button type="button" class="sk-btn sk-btn-main" data-action="store-register"${storeDept?'':' disabled'}>접수하기</button></div>`+storeHospitalFoot();
+  const head=`<div class="sk-head"><div class="sk-brand"><strong>온디연습병원</strong><span>${storeEasy?'큰 글씨 원무 접수':'HOSPITAL CHECK-IN #02'}</span></div><div class="sk-head-right"><span class="sk-mode-chip">${storeEasy?'ONDI 쉬운 모드':'일반 키오스크'}</span><span class="sk-clock">${storeClock()}</span></div></div>`;
+  if(storeStage==='done'){
+   const d=storeDepts.find(x=>x.id===storeDept)||storeDepts[0];
+   return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">접수가 완료되었습니다</p><div class="sk-receipt"><p>김온디 님 (${esc(storeBirth||'520315')})</p><strong>${esc(d.name)} (${esc(d.floor)})</strong><p>대기번호</p><strong class="sk-number">A-027</strong><p>앞에 2명이 기다리고 있어요. ${esc(d.floor)} 앞에서 대기해 주세요.</p></div><button type="button" class="sk-btn sk-btn-main" data-action="store-reset">처음으로 돌아가기</button></div>`+storeHospitalFoot();
+  }
+  if(storeStage==='birth'){
+   const masked=(storeBirth+'______').slice(0,6);
+   return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">${storeEasy?'생년월일 6자리를 눌러 주세요':'RESIDENT ID / BIRTHDATE (YYMMDD)'}</p><div class="sk-birth-box">${masked}</div><div class="sk-keypad">${['1','2','3','4','5','6','7','8','9','지우기','0','예시 입력'].map(k=>`<button type="button" class="sk-key" data-action="store-hkey" data-value="${k}" style="${k==='예시 입력'?'font-size:14px;background:#edf2ff;color:#173f9f':k==='지우기'?'font-size:15px':''}">${k}</button>`).join('')}</div><button type="button" class="sk-btn sk-btn-main" data-action="store-hnext"${storeBirth.length===6?'':' disabled'}>다음 단계 (진료과 선택)</button></div>`+storeHospitalFoot();
+  }
+  return head+storeEasyBanner()+`<div class="sk-body"><p class="sk-step">${storeEasy?'어디가 불편해서 오셨나요?':'SELECT DEPARTMENT'}</p><div class="sk-row sk-row-col">`+storeDepts.map(d=>`<button type="button" class="sk-dept-btn${storeDept===d.id?' on':''}" data-action="store-dept" data-value="${d.id}"><strong>${esc(d.name)}</strong><span>${esc(storeEasy?d.symptom+' ('+d.floor+')':d.en)}</span></button>`).join('')+`</div><button type="button" class="sk-btn sk-btn-main" data-action="store-register"${storeDept?'':' disabled'}>접수 완료하기</button></div>`+storeHospitalFoot();
+ }
+ function storeStaffPanel(){
+  const active=storeStaffCalled;
+  const place=storeKind==='hospital'?'온디연습병원 원무과 2번':'한입버거 매장 2번';
+  const summary=storeKind==='hospital'?(storeDept?(storeDepts.find(d=>d.id===storeDept)?.name||'')+' 선택':'환자 확인 단계'):(storeCount()?storeCount()+'개 담김 ('+money(storeTotal())+')':'아직 담긴 메뉴 없음');
+  return `<aside class="sk-staff-panel${active?' alert':''}" aria-label="매장 직원용 단말 화면"><div class="sk-staff-head"><span class="sk-staff-badge"><span class="sk-dot"></span>${active?'도움 요청 도착!':'매장 직원 단말 대기 중'}</span><span style="font-size:12px;color:#64748b">B2B 연동 시연</span></div><h3>${active?'2번 키오스크 도움 요청':'실시간 키오스크 모니터링'}</h3><dl class="sk-staff-meta"><div><dt>설치 위치</dt><dd>${esc(place)}</dd></div><div><dt>현재 화면</dt><dd>${esc(active?storeCallStep:storeStageLabel())}</dd></div><div><dt>진행 내용</dt><dd>${esc(summary)}</dd></div><div><dt>쉬운 모드</dt><dd>${storeEasy?'켜짐 (ONDI 적용)':'꺼짐 (일반 화면)'}</dd></div>${active?`<div><dt>호출 시각</dt><dd>${esc(storeCallTime)} (대기 ${String(storeStaffCallNo).padStart(2,'0')}번)</dd></div>`:''}</dl><p class="sk-staff-note">${active?'직원이 오기 전에 원격으로 온디 쉬운 모드를 켜 드리거나, 막힌 단계를 미리 보고 바로 도와드릴 수 있습니다.':'고객이 키오스크에서 도움 요청을 누르면 막힌 단계와 현재 상태가 이곳 직원 단말에 즉시 표시됩니다.'}</p><div class="sk-row sk-row-col">${!storeEasy?`<button type="button" class="sk-btn sk-btn-main" data-action="store-remote-easy">원격으로 온디 쉬운 모드 켜주기</button>`:`<button type="button" class="sk-btn" data-action="store-easy-toggle">일반 키오스크로 되돌리기</button>`}${active?`<button type="button" class="sk-btn sk-btn-quiet" data-action="store-staff-resolve">응대 완료 처리</button>`:''}</div></aside>`;
  }
  function storeView(){
   const hospital=storeKind==='hospital';
-  const layer=storeStaffOpen?`<div class="sk-layer"><div class="sk-layer-card" role="alertdialog" aria-modal="true" aria-labelledby="sk-layer-title"><span class="sk-layer-icon" aria-hidden="true">${staffIcon()}</span><h2 id="sk-layer-title">직원을 호출했습니다</h2><p>잠시만 기다려 주세요.<br>직원이 곧 도와드립니다.</p><p class="sk-layer-wait">호출 접수 · 대기 07번</p><button type="button" class="sk-btn sk-btn-main" data-action="store-staff-close">확인</button></div></div>`:'';
-  return `<div class="sk-stage"><div class="sk" data-kiosk="${hospital?'hospital':'burger'}"><div class="sk-screen">${hospital?storeHospital():storeBurger()}</div>${layer}</div><div class="sk-tools"><span>발표용 실제 매장 모드 · 실제 주문·접수·결제는 이루어지지 않아요</span><button type="button" class="store-exit" data-action="store-exit">연습 화면으로</button></div></div>`;
+  const layer=storeStaffOpen?`<div class="sk-layer"><div class="sk-layer-card" role="alertdialog" aria-modal="true" aria-labelledby="sk-layer-title"><span class="sk-layer-icon" aria-hidden="true">${staffIcon()}</span><h2 id="sk-layer-title">${storeStaffCalled?'매장 직원을 호출했습니다':'무엇을 도와드릴까요?'}</h2><p>${storeStaffCalled?'직원이 현재 화면을 확인하고 곧 도와드립니다.<br>기다리시는 동안 쉬운 화면으로 바꾸실 수도 있어요.':'어려우실 때 눈치 보지 마세요.<br>원하는 도움을 골라 바로 이어 가실 수 있어요.'}</p>${storeStaffCalled?`<p class="sk-layer-wait">2번 키오스크 호출 접수 (대기 ${String(storeStaffCallNo).padStart(2,'0')}번)</p>`:''}<div class="sk-row sk-row-col">${!storeEasy?`<button type="button" class="sk-btn sk-btn-main" data-action="store-help-easy">화면 쉽게 바꾸기 (온디 쉬운 모드)</button>`:''}<button type="button" class="sk-btn" data-action="store-speak">지금 할 일 소리로 듣기</button>${!storeStaffCalled?`<button type="button" class="sk-btn sk-btn-danger" data-action="store-call-staff">매장 직원 바로 부르기</button>`:''}<button type="button" class="sk-btn sk-btn-quiet" data-action="store-staff-close">닫고 계속하기</button></div></div></div>`:'';
+  const presenterBar=`<div class="sk-presenter-bar" aria-label="발표 시연 컨트롤"><div class="sk-bar-group"><button type="button" class="sk-pill${!hospital?' on':''}" data-action="store-switch" data-value="burger">매장 주문 (한입버거)</button><button type="button" class="sk-pill${hospital?' on':''}" data-action="store-switch" data-value="hospital">병원 접수 (원무과)</button></div><span class="sk-bar-div" aria-hidden="true"></span><div class="sk-bar-group"><button type="button" class="sk-pill sk-pill-easy${!storeEasy?' on':''}" data-action="store-set-easy" data-value="off">Before: 일반 키오스크</button><button type="button" class="sk-pill sk-pill-easy${storeEasy?' on':''}" data-action="store-set-easy" data-value="on">After: 온디 쉬운 모드 (Alt+E)</button></div><span class="sk-bar-div" aria-hidden="true"></span><button type="button" class="store-exit" data-action="store-exit">연습 화면으로 (Esc)</button></div>`;
+  return `<div class="sk-stage">${presenterBar}<div class="sk-workspace"><div class="sk${storeEasy?' sk-easy-on':''}" data-kiosk="${hospital?'hospital':'burger'}"><div class="sk-screen">${hospital?storeHospital():storeBurger()}</div>${layer}</div>${storeStaffPanel()}</div><div class="sk-tools"><span>발표용 실제 매장 모드 - 실제 주문, 접수, 결제는 이루어지지 않습니다 (단축키: Alt+M 매장모드, Alt+E 쉬운모드 전환, Esc 나가기)</span></div></div>`;
  }
- function showStorePicker(){modal('실제 매장 모드 (발표용)',`<p>연습 안내를 숨기고 실제 매장 키오스크처럼 보여 주는 발표용 화면이에요. 화면에는 일반 키오스크에 붙는 공용 <strong>직원 호출</strong> 버튼만 함께 있어요.</p><ul class="small muted"><li>‘연습 둘러보기’·목표 안내·따라하기 표시가 나타나지 않아요.</li><li>주문과 접수는 화면 안에서만 진행되고 실제로 전달되지 않아요.</li><li>나가려면 화면 아래 ‘연습 화면으로’를 누르거나 Esc를 눌러 주세요.</li></ul><div class="actions">${button('store-enter','매장 주문 키오스크','primary','data-value="burger"')}${button('store-enter','병원 접수 키오스크','','data-value="hospital"')}</div>`,null,'store-pick');}
- function enterStore(kind){closeModal();storeKind=kind==='hospital'?'hospital':'burger';storeStage='menu';storeCart=0;storeMoney=0;storePick=null;storeDept='';storeOrder='';storeStaffOpen=false;route='store';render(true);}
-
+ function showStorePicker(){modal('실제 매장 모드 (발표용)',`<p>일반 매장 키오스크(Before)와 온디 쉬운 모드(After) 전환, 그리고 매장 직원 단말 연동 알림까지 직접 시연하는 화면입니다.</p><ul class="small muted"><li>버튼 한 번(또는 Alt+E)으로 복잡한 일반 화면이 온디 쉬운 모드로 즉시 바뀝니다.</li><li>도움 요청 시 오른쪽 매장 직원 단말에 막힌 단계가 실시간으로 표시됩니다.</li><li>주문과 결제는 화면 안에서만 동작하며 실제 결제는 이루어지지 않습니다.</li></ul><div class="actions">${button('store-enter','매장 주문 키오스크 (한입버거)','primary','data-value="burger"')}${button('store-enter','병원 접수 키오스크 (원무과)','','data-value="hospital"')}</div>`,null,'store-pick');}
+ function enterStore(kind){const um=$('header').querySelector('.utility-menu');if(um)um.open=false;utilityOpen=false;closeModal();storeKind=kind==='hospital'?'hospital':'burger';storeEasy=false;storeStage=storeKind==='hospital'?'birth':'menu';storeTab='set';storeDine='매장 식사';storeItems=[];storePick=null;storePayMethod='신용카드';storeOrder='';storeBirth='';storeDept='';storeStaffOpen=false;storeStaffCalled=false;storeCallStep='';storeCallTime='';route='store';render(true);}
  function home(){
   const cards=[['kiosk','01','키오스크','카페부터 기차역, 병원까지. 8가지 생활 상황을 연습해요.',''],['banking','02','온라인뱅킹','잔액 확인부터 송금까지, 내 속도로 차근차근.','bank'],['cheonjiin','03','천지인·메시지','글자를 만들고, 연습 상대에게 안부를 보내요.','type']];
-  return `<div class="hero"><p class="hero-kicker">오늘도 하나씩, 내 속도로</p>${pageHeading('무엇을 연습할까요?','필요한 연습을 고르고, 화면의 안내를 따라 하나씩 해 보세요.')}<div class="hero-bottom"><span>시간 제한 없이 · 실수해도 다시 · 실제 결제 없이</span>${button('how-to','온디 사용 방법')}</div></div><div class="home-cards">${cards.map(([id,num,title,text,cls])=>button('module',`<span class="module-top"><span class="number">${num}</span><span class="card-arrow" aria-hidden="true">↗</span></span><strong>${title}</strong><span class="module-description">${text}</span><span class="module-cta">연습 둘러보기 <span aria-hidden="true">→</span></span>`,'module-card '+cls,`data-value="${id}"`)).join('')}</div>${homeProgress()}`;
+  return `<div class="hero"><p class="hero-kicker">오늘도 하나씩, 내 속도로</p>${pageHeading('무엇을 연습할까요?','필요한 연습을 고르고, 화면의 안내를 따라 하나씩 해 보세요.')}<div class="hero-bottom"><span>시간 제한 없이 · 실수해도 다시 · 실제 결제 없이</span>${button('how-to','온디 사용 방법')}${button('store-enter','실제 매장 모드 시연','hero-store-cta','data-value="burger"')}</div></div><div class="home-cards">${cards.map(([id,num,title,text,cls])=>button('module',`<span class="module-top"><span class="number">${num}</span><span class="card-arrow" aria-hidden="true">↗</span></span><strong>${title}</strong><span class="module-description">${text}</span><span class="module-cta">연습 둘러보기 <span aria-hidden="true">→</span></span>`,'module-card '+cls,`data-value="${id}"`)).join('')}</div>${homeProgress()}`;
  }
  function completedLesson(lesson){return store.hasCompleted(lesson);}
  function homeProgress(){
@@ -3536,16 +3770,65 @@ var OndiApp=(()=>{
   if(action==='store-enter'){enterStore(value);return;}
   if(action==='store-exit'){storeStaffOpen=false;route='home';render(true);return;}
   if(route==='store'){
+   if(action==='store-switch'){enterStore(value);return;}
+   if(action==='store-set-easy'){storeEasy=value==='on';render();toast(storeEasy?'온디 쉬운 모드로 전환했어요.':'일반 키오스크 화면으로 돌아왔어요.');return;}
+   if(action==='store-easy-toggle'){storeEasy=!storeEasy;render();toast(storeEasy?'온디 쉬운 모드로 전환했어요.':'일반 키오스크 화면으로 돌아왔어요.');return;}
+   if(action==='store-remote-easy'){storeEasy=true;storeStaffOpen=false;render();toast('직원 단말에서 온디 쉬운 모드를 원격으로 켰어요.');return;}
+   if(action==='store-tab'){storeTab=value;storePick=null;render();return;}
+   if(action==='store-dine'){storeDine=value;storeStage='menu';render();return;}
+   if(action==='store-dine-inline'){storeDine=value;render();toast(value+' 선택됨');return;}
    if(action==='store-item'){storePick=value;render();return;}
    if(action==='store-close-sheet'){storePick=null;render();return;}
-   if(action==='store-add'){const item=storeMenu.find(i=>i.id===storePick);if(item){storeCart++;storeMoney+=value==='only'?item.price-2400:item.price;storePick=null;render();toast('장바구니에 담았어요.');}return;}
-   if(action==='store-pay'){if(!storeCart)return;storeStage='pay';render();return;}
-   if(action==='store-card'){storeStage='done';storeOrder='M-'+(1040+storeCart);render();return;}
-   if(action==='store-reset'){storeStage='menu';storeCart=0;storeMoney=0;storePick=null;render();return;}
+   if(action==='store-add'){
+    const item=storeCatalog.find(i=>i.id===storePick);
+    if(item){
+     let label=item.name,price=item.price;
+     if(item.kind==='burger'){
+      const base=item.name.replace(' 세트','');
+      const isSet=item.tab==='set';
+      if(value==='set'){label=base+' 세트';price=isSet?item.price:item.price+2400;}
+      else{label=base+' 단품';price=isSet?item.price-2400:item.price;}
+     }else if(value==='large'){label=item.name+' (큰 크기)';price=item.price+600;}
+     const existing=storeItems.find(x=>x.label===label);
+     if(existing)existing.qty++;else storeItems.push({label,price,qty:1});
+     storePick=null;render();toast(label+' 담았어요.');
+    }
+    return;
+   }
+   if(action==='store-qty'){
+    const [idxStr,deltaStr]=value.split(':'),idx=Number(idxStr),delta=Number(deltaStr);
+    if(storeItems[idx]){storeItems[idx].qty+=delta;if(storeItems[idx].qty<=0)storeItems.splice(idx,1);render();}
+    return;
+   }
+   if(action==='store-pay'){if(!storeCount())return;storePick=null;storeStage='pay';render();return;}
+   if(action==='store-back'){
+    if(storeStage==='card')storeStage='pay';
+    else if(storeStage==='pay')storeStage='menu';
+    else if(storeStage==='menu')storeStage='dine';
+    render();return;
+   }
+   if(action==='store-card'){storePayMethod=value||'신용카드';storeStage='card';render();return;}
+   if(action==='store-card-done'){storeStage='done';storeOrder='M-'+(1040+storeCount());render();toast('모의 결제가 완료되었어요.');return;}
+   if(action==='store-reset'){
+    if(storeKind==='hospital'){storeStage='birth';storeBirth='';storeDept='';}
+    else{storeStage='dine';storeTab='set';storeItems=[];storePick=null;}
+    storeStaffOpen=false;storeStaffCalled=false;render();return;
+   }
+   if(action==='store-hkey'){
+    if(value==='지우기')storeBirth=storeBirth.slice(0,-1);
+    else if(value==='예시 입력')storeBirth='520315';
+    else if(storeBirth.length<6)storeBirth+=value;
+    render();return;
+   }
+   if(action==='store-hnext'){if(storeBirth.length===6){storeStage='dept';render();}return;}
    if(action==='store-dept'){storeDept=value;render();return;}
-   if(action==='store-register'){if(!storeDept)return;storeStage='done';render();return;}
+   if(action==='store-register'){if(!storeDept)return;storeStage='done';render();toast('모의 접수가 완료되었어요.');return;}
    if(action==='store-staff'){storeStaffOpen=true;render();return;}
    if(action==='store-staff-close'){storeStaffOpen=false;render();return;}
+   if(action==='store-help-easy'){storeEasy=true;storeStaffOpen=false;render();toast('온디 쉬운 모드로 화면을 바꿨어요.');return;}
+   if(action==='store-speak'){storeSpeakCurrent();return;}
+   if(action==='store-call-staff'){storeStaffCalled=true;storeStaffCallNo++;storeCallStep=storeStageLabel();storeCallTime=storeClock();render();toast('매장 직원 단말로 도움 요청을 보냈어요.');return;}
+   if(action==='store-staff-resolve'){storeStaffCalled=false;storeStaffOpen=false;render();toast('직원 응대가 완료 처리되었어요.');return;}
   }
   if(action==='save-settings'){prefs.provider=ONDI_STANDALONE?'browser':$('pref-provider').value;prefs.rate=Number($('pref-rate').value);prefs.volume=Number($('pref-volume').value);prefs.contrast=$('pref-contrast').value==='true';savePreferences();closeModal();toast(store.available?'설정을 저장했어요.':'설정은 지금 창에서만 유지돼요.');return;}
   if(action==='save-observation'){const rated=current&&!current.session.finished?current.session:store.records.at(-1);if(!rated)return;const understanding=$('observe-understanding').value,burden=$('observe-burden').value,prep=$('observe-preparation').value;if(![understanding,burden].every(v=>v===''||/^[1-5]$/.test(v))||!(prep===''||Number.isFinite(Number(prep))&&Number(prep)>=0&&Number(prep)<=3600)){toast('관찰값의 범위를 확인해 주세요.');return;}rated.measures={understanding:understanding===''?null:Number(understanding),burden:burden===''?null:Number(burden),preparationMs:prep===''?null:Number(prep)*1000};if(current?.session.id===rated.id)current.session.measures={...rated.measures};if(rated.result)store.update(rated);else store.save();updateStorageStatus();toast(store.available?'직접 관찰한 값을 저장했어요.':'관찰값은 지금 창에서만 유지돼요.');return;}
@@ -3590,7 +3873,7 @@ var OndiApp=(()=>{
  document.addEventListener('change',event=>{if(!event.target.matches?.('select[data-input="bank"]')||!current||current.session.finished)return;recordInputChange(current.model.recipientBank,event.target.value);current.model=OndiBank.act(current.model,'bank',event.target.value);render();});
  document.addEventListener('toggle',event=>{if(event.target.matches?.('.utility-menu'))utilityOpen=event.target.open;if(event.target.matches?.('.bank-flow')&&current&&event.target.dataset.entry===current.session.id)current.pathExpanded=event.target.open;if(event.target.matches?.('.extra-help')&&current&&event.target.dataset.entry===current.session.id)current.helpExpanded=event.target.open;},true);
  $('dialog').addEventListener('cancel',event=>{event.preventDefault();closeModal();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&route==='store'){if(storeStaffOpen){storeStaffOpen=false;render();}else{route='home';render(true);}return;}if(event.key==='Escape'&&$('header').querySelector('.utility-menu')?.open){const menu=$('header').querySelector('.utility-menu');menu.open=false;utilityOpen=false;menu.querySelector('summary').focus();return;}if(event.key==='Escape'&&!$('dialog').open&&(details||hint)){event.preventDefault();stop();details=false;hint=false;render();$('details-toggle')?.focus({preventScroll:true});}});
+ document.addEventListener('keydown',event=>{if(event.altKey&&event.key.toLowerCase()==='m'){event.preventDefault();if(route==='store'){storeStaffOpen=false;route='home';render(true);}else{enterStore('burger');}return;}if(event.altKey&&event.key.toLowerCase()==='e'&&route==='store'){event.preventDefault();storeEasy=!storeEasy;render();toast(storeEasy?'온디 쉬운 모드로 전환했어요.':'일반 키오스크 화면으로 돌아왔어요.');return;}if(event.key==='Escape'&&route==='store'){if(storeStaffOpen){storeStaffOpen=false;render();}else{route='home';render(true);}return;}if(event.key==='Escape'&&$('header').querySelector('.utility-menu')?.open){const menu=$('header').querySelector('.utility-menu');menu.open=false;utilityOpen=false;menu.querySelector('summary').focus();return;}if(event.key==='Escape'&&!$('dialog').open&&(details||hint)){event.preventDefault();stop();details=false;hint=false;render();$('details-toggle')?.focus({preventScroll:true});}});
  function suspendBackground(){stop();client.end();if(route==='work'&&current&&!current.session.finished&&current.session.pauseStart===null){backgroundEntry=current;clearTimeout(current.timer);if(current.model?.phase==='BANK_PROCESSING')current.model=OndiBank.act(current.model,'pause');if(current.model?.phase==='MSG_SENDING')current.model=OndiMessage.act(current.model,'pause',null,P,D.contacts);current.session.pause();}if(route==='work'&&isFood())sendFrame('pause');}
  function restoreBackground(){const entry=backgroundEntry;backgroundEntry=null;if(route!=='work'||!current)return;if(entry===current&&!current.session.finished){current.session.resume();if(!isFood()){client.init(current.session);render(true);}}if(isFood()&&frame){sendFrame('resume');OndiViewport.sync();}}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendBackground();else restoreBackground();});
