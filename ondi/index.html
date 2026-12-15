@@ -1747,6 +1747,72 @@ dialog{width:min(760px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-heig
  .vk-retail-cinema .vk-retail-movie{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1fr);align-items:stretch}
  .vk-retail-cinema .vk-retail-poster-wrap{height:auto;min-height:140px;aspect-ratio:2/3}
 }
+/* 고속버스 연습은 키오스크 안쪽 너비에 맞춰 배치합니다. */
+.vk-terminal.sk-scene-bus .sk-main-panel{container:bus-practice / inline-size}
+.vk-mobility-bus :is(.vk-mobility-station-columns,.vk-mobility-schedule,.vk-mobility-passengers,.vk-mobility-seat-workspace){grid-template-columns:minmax(0,1fr)}
+.vk-mobility-bus .vk-mobility-route-readout{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+.vk-mobility-bus .vk-mobility-route-readout>span:not(.vk-mobility-route-arrow){padding-inline:12px}
+.vk-mobility-bus .vk-mobility-route-arrow svg{width:26px}
+.vk-mobility-bus .vk-mobility-calendar{width:100%;max-width:none;padding-inline:12px!important}
+.vk-mobility-bus .vk-mobility-calendar-day small{font-size:clamp(12px,4cqi,18px)}
+.vk-mobility-bus .vk-mobility-date-shortcuts{flex-wrap:wrap}
+.vk-mobility-bus .vk-mobility-date-shortcut{flex:1 1 110px}
+
+.vk-mobility-bus .vk-mobility-timetable{--departure-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) 58px}
+.vk-mobility-bus .vk-mobility-table-head{display:none;border-inline:1px solid var(--vm-border)}
+.vk-mobility-bus .vk-mobility-train-row{
+  grid-template-columns:repeat(2,minmax(0,1fr)) 52px;
+  grid-template-areas:"service fare select" "time time select";
+  border-radius:7px;
+}
+.vk-mobility-bus .vk-mobility-service{grid-area:service}
+.vk-mobility-bus .vk-mobility-time{grid-area:time}
+.vk-mobility-bus .vk-mobility-fare{grid-area:fare}
+.vk-mobility-bus .vk-mobility-select-dot{grid-area:select;min-width:0}
+.vk-mobility-bus .vk-mobility-time strong{white-space:normal}
+.vk-mobility-bus .vk-mobility-passenger-type{display:grid;grid-template-columns:minmax(0,1fr)}
+.vk-mobility-bus .vk-mobility-passenger-type>.vk-mobility-passenger-option{min-width:0;margin-bottom:0}
+.vk-mobility-bus .vk-mobility-counter{display:grid;grid-template-columns:minmax(44px,60px) minmax(0,96px) minmax(44px,60px);gap:8px}
+.vk-mobility-bus .vk-mobility-count-button,.vk-mobility-bus .vk-mobility-counter input{width:100%}
+.vk-mobility-bus .vk-mobility-counter label{min-width:0}
+.vk-mobility-bus .vk-mobility-counter label>span:last-child{flex:none}
+
+.vk-mobility-bus .vk-mobility-seat-guide{min-width:0}
+.vk-mobility-bus .vk-mobility-seat-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:12px}
+.vk-mobility-bus .vk-mobility-seat-legend i{flex:none}
+.vk-mobility-bus .vk-mobility-bus-car .vk-mobility-seating-row{grid-template-columns:18px repeat(2,minmax(0,1fr)) 18px minmax(0,1fr);gap:5px}
+.vk-mobility-bus .vk-mobility-bus-car .vk-mobility-seat{min-height:64px}
+.vk-mobility-bus .vk-mobility-vehicle-top strong{padding-inline:12px;text-align:center}
+.vk-mobility-bus .vk-mobility-driver{flex-wrap:wrap;gap:8px}
+.sk-scene-bus .vk-payment-total,.sk-scene-bus .sk-review .sk-summary-list dd{flex-wrap:wrap}
+.sk-scene-bus .vk-bank-card{max-width:100%}
+.sk-scene-bus .sk-form-actions{flex-wrap:wrap}
+.sk-scene-bus .sk-form-actions>.sk-button{min-width:0;max-width:100%;flex:1 1 130px}
+
+@container bus-practice (min-width:500px){
+  .vk-mobility-bus .vk-mobility-table-head,.vk-mobility-bus .vk-mobility-train-row{
+    display:grid;
+    grid-template-columns:var(--departure-columns);
+    grid-template-areas:"service time fare select";
+    gap:12px;
+    padding-inline:12px;
+  }
+  .vk-mobility-bus .vk-mobility-table-head>span:last-child{text-align:center}
+}
+@container bus-practice (min-width:680px){
+  .vk-mobility-bus :is(.vk-mobility-station-columns,.vk-mobility-passengers){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vk-mobility-bus .vk-mobility-seat-workspace{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+}
+@container bus-practice (min-width:800px){
+  .vk-mobility-bus .vk-mobility-schedule{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+}
+@container bus-practice (max-width:430px){
+  .sk-scene-bus .vk-mobility-ticket-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sk-scene-bus .vk-mobility-ticket-times>span:nth-child(2){grid-column:1/-1;grid-row:2;max-width:none}
+  .sk-scene-bus .vk-mobility-ticket-times>span:last-child{grid-column:2;grid-row:1;text-align:right}
+  .sk-scene-bus .vk-mobility-ticket-times strong{font-size:clamp(20px,6cqi,27px)}
+}
+
 /* Status messages and long labels occupy their own space instead of covering controls. */
 .toast{position:relative;inset:auto;transform:none;z-index:auto;max-width:min(1180px,calc(100% - 24px));margin:12px auto;font-size:17px}
 .type-phone .type-contact-copy>small{white-space:normal;text-overflow:clip;overflow:visible}
